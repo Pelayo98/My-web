@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      color: white;
+    }
+
+    .card {
+      background: white;
+      color: black;
+      padding: 40px;
+      border-radius: 16px;
+      text-align: center;
+      width: 340px;
+    }
+
+    h1 span {
+      color: #7ed957;
+    }
+
+    .images {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .images img {
+      width: 120px;
+      border-radius: 12px;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .yes-button {
+      background: #ff5fa2;
+      color: white;
+    }
+
+    .no-button {
+      background: #ddd;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Be My <span>Valentine</span></h1>
+
+    <!-- IMÁGENES -->
+    <div class="images">
+      <img src="images/ella_muneco_rosa.png" alt="Ella muñeco rosa">
+      <img src="images/el_muneco_azul.png" alt="Yo muñeco azul">
+    </div>
+
+    <div class="images">
+      <img src="images/pareja_chicos.png" alt="Nosotros">
+    </div>
+
+    <div class="buttons">
+      <button class="yes-button" onclick="handleYesClick()">Yes</button>
+      <button class="no-button" onclick="handleNoClick()">No</button>
+    </div>
+  </div>
+
+  <script>
+    let messages = [
+      "Are you sure?",
+      "Really sure?",
+      "Come on 😢",
+      "Don’t do this to me",
+      "You’re breaking my heart 💔"
+    ];
+
+    let messageIndex = 0;
+
+    function handleNoClick() {
+      const noButton = document.querySelector('.no-button');
+      const yesButton = document.querySelector('.yes-button');
+
+      noButton.textContent = messages[messageIndex];
+      messageIndex = (messageIndex + 1) % messages.length;
+
+      const currentSize = parseFloat(
+        window.getComputedStyle(yesButton).fontSize
+      );
+
+      yesButton.style.fontSize = `${currentSize * 1.4}px`;
+    }
+
+    function handleYesClick() {
+      window.location.href = "yes_page.html";
+    }
+  </script>
+
+</body>
+</html>
